@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily News Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: #1a1a1a;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section img {
+            height: 50px;
+            cursor: pointer;
+        }
+
+        .site-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            font-family: 'Times New Roman', serif;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4a90e2;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 4px;
+            padding: 5px 10px;
+        }
+
+        .search-container input {
+            border: none;
+            padding: 5px;
+            outline: none;
+            width: 200px;
+        }
+
+        .search-container button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .utility-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .utility-icons img {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            filter: invert(1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .news-cell {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .news-cell:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .news-cell img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .news-cell-content {
+            padding: 20px;
+        }
+
+        .news-cell h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            line-height: 1.4;
+        }
+
+        .news-cell p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .news-meta {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .featured-news {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .featured-news img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 40px;
+        }
+
+        .featured-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .featured-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .decorative-section {
+ 	    background-image: url('image20.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px;
+            margin: 60px 0;
+            position: relative;
+
+        }
+
+        .decorative-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .decorative-section-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .decorative-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .decorative-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .page-divider {
+            background-image: url('image23.png');
+            background-repeat: repeat-x;
+            background-position: center;
+            height: 50px;
+            margin: 60px 0;
+        }
+
+        .full-article {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .full-article h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .full-article img {
+            width: 100%;
+            max-width: 700px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .full-article p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .background-section {
+ 	    background-image: url('image21.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .background-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0);
+        }
+
+        .background-section-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .greenhouse-section {
+            background-image: url('image22.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .greenhouse-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+        }
+
+        .greenhouse-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+
+        .greenhouse-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .greenhouse-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin: 50px 0 30px 0;
+            color: #1a1a1a;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4a90e2;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 20px;
+            color: #4a90e2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .news-grid { grid-template-columns: 1fr; }
+            nav { display: none; }
+            .site-title { font-size: 1.8rem; }
+        }
+
+/* Horizontal full-width layout for interesting studies */
+.horizontal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.horizontal-list .news-cell {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+}
+
+.horizontal-list .news-cell:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.horizontal-list .news-cell img {
+    width: 40%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.horizontal-list .news-cell-content {
+    padding: 20px 30px;
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .horizontal-list .news-cell {
+        flex-direction: column;
+    }
+
+    .horizontal-list .news-cell img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .horizontal-list .news-cell-content {
+        padding: 20px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="image25.png" alt="W3C home" />
+            </div>
+            <div class="site-title">News Portal</div>
+            <nav>
+                <a href="#politics">Politics</a>
+                <a href="#technology">Technology</a>
+                <a href="#health">Health</a>
+                <a href="#culture">Culture</a>
+            </nav>
+            <div class="search-container">
+                <input type="text" placeholder="Search news...">
+                <button><img src="image29.png" alt="Search" /></button>
+            </div>
+            <div class="utility-icons">
+                <img src="image28.png" alt="Print this page" />
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <article class="featured-news">
+            <img src="image1.png" alt="Headshots of Elver Ariza-Silva and Michael Brennan" />
+            <div class="featured-content">
+                <h2>Elver Ariza-Silva and Michael Brennan Elected as Chair and Vice-Chair to U.S. Access Board</h2>
+                <p>At its April meeting, the U.S. Access Board elected Elver Ariza-Silva as its new Chair and Dr. Michael Brennan as its new Vice-Chair. Ariza-Silva is a disability community advocate based out of the District of Columbia. Dr. Brennan is Executive Director for the Office of Construction and Facilities Management (CFM) at the Department of Veterans Affairs (VA).</p>
+                <div class="news-meta">April 15, 2024 | Politics & Leadership</div>
+            </div>
+        </article>
+
+        <div class="news-grid">
+            <article class="news-cell">
+                <img src="image2.png" alt="Stephen B Whatley standing in front of 'The Sleeping Beauty Beyond The Wall: Kensington Palace'" />
+                <div class="news-cell-content">
+                    <h3>Artist Unveils Royal Collection at Palace Exhibition</h3>
+                    <p>Stephen B Whatley, contemporary British painter profiled for expressive, color-rich works of architectural and royal subjects. Shown posing before his own painting, "The Sleeping Beauty Beyond The Wall: Kensington Palace."</p>
+                    <div class="news-meta">March 28, 2024 | Arts & Culture</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image3.jpg" alt="Astronaut Ellen Ochoa" />
+                <div class="news-cell-content">
+                    <h3>Space Pioneer Continues to Inspire New Generations</h3>
+                    <p>As the first Hispanic woman to go to space, and, later, the first Hispanic director of Johnson Space Center, Ellen Ochoa is widely regarded as a role model.</p>
+                    <div class="news-meta">April 2, 2024 | Science & Technology</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image4.png" alt="Portrait of Lord Stanley of Preston" />
+                <div class="news-cell-content">
+                    <h3>Historical Figure's Legacy Remembered</h3>
+                    <p>19th-century British aristocrat and statesman Lord Stanley of Preston, who served as Governor General of Canada (1888-1893). Donated the hockey trophy that became the Stanley Cup; later held the title of 16th Earl of Derby.</p>
+                    <div class="news-meta">March 15, 2024 | History</div>
+                </div>
+            </article>
+        </div>
+
+        <section class="decorative-section">
+            <div class="decorative-section-content">
+                <h2>Excellence in Service</h2>
+                <p>Our business promises the best service you will find on the planet. Our team is professionally trained to offer excellent customer service throughout the contract negotiation process. Customer satisfaction is our top priority and is guaranteed, or your money back.</p>
+            </div>
+        </section>
+
+        <div class="news-grid">
+            <article class="news-cell">
+                <img src="image5.png" alt="Portrait of Earlene Sesker on the left and portrait of Jeff Sargent on the right" />
+                <div class="news-cell-content">
+                    <h3>U.S. Access Board Staff Earlene Sesker and Jeff Sargent to Retire in March</h3>
+                    <p>At the end of March, two U.S. Access Board staff members, Earlene Sesker and Jeff Sargent, will retire after their decades-long tenure at the agency. Sesker has spent 34 years in the federal government, including 30 years at the Board, and retires as the Board's Director of Administration. Sargent has been in government service for 38 years, including 34 years at the Board, and retires as the Board's Chief Financial Officer (CFO).</p>
+                    <div class="news-meta">March 20, 2024 | Government</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image6.jpg" alt="medical room with diagnostic equipment" />
+                <div class="news-cell-content">
+                    <h3>New Standards Transform Medical Equipment Design</h3>
+                    <p>The Board has issued accessibility standards for medical diagnostic equipment under the "Patient Protection and Affordable Care Act." The Board also developed guidance on accessible prescription drug container labels. The Board is partnering with the National Institutes of Health (NIH) Rapid Acceleration of Diagnostics (RADx®) Tech accessibility program.</p>
+                    <div class="news-meta">April 5, 2024 | Healthcare</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image7.jpg" alt="cane trailing detectable surface" />
+                <div class="news-cell-content">
+                    <h3>Pedestrian Safety Guidelines Updated</h3>
+                    <p>The Access Board has published new guidelines under the Americans with Disabilities Act (ADA) and the Architectural Barriers Act (ABA) that address access to sidewalks and streets, crosswalks, curb ramps, pedestrian signals, on-street parking, and other components of public right-of-way.</p>
+                    <div class="news-meta">April 10, 2024 | Urban Planning</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image8.jpg" alt="photo of hands typing on braille keyboard" />
+                <div class="news-cell-content">
+                    <h3>Digital Technology Standards Ensure Equal Access</h3>
+                    <p>Information and Communication Technology (ICT) must be accessible to people with physical, sensory, and cognitive disabilities. Access to ICT is addressed by Board standards and guidelines issued under Section 508 of the Rehabilitation Act and Section 255 of the Communications Act. These ICT Accessibility Standards include requirements that ensure compatibility with Assistive Technology (AT) used by people with disabilities.</p>
+                    <div class="news-meta">April 8, 2024 | Technology</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image9.jpg" alt="photo of a cruise ship" />
+                <div class="news-cell-content">
+                    <h3>Cruise Industry Faces New Accessibility Requirements</h3>
+                    <p>The Access Board is developing accessibility guidelines for passenger vessels under the Americans with Disabilities Act (ADA). It has proposed guidelines for large vessels for public comment. These guidelines, which are not yet finalized, address onboard routes, vertical access between decks, doorways and coamings, toilet rooms, guest rooms, alarm systems, and other spaces and elements used by passengers.</p>
+                    <div class="news-meta">March 25, 2024 | Transportation</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image10.png" alt="Perspective view of two EV charging spaces sharing a center access aisle. Vehicle on the left is backed in to charging space with charger connected to driver side rear charging inlet. Vehicle on the right is pulled forward into charging space with charger connected to front vehicle charging inlet. Both EV chargers are at the head of the charging spaces and protected by green bollards. EV chargers are rotated so they both face the center access aisle" />
+                <div class="news-cell-content">
+                    <h3>Electric Vehicle Charging Stations Get Accessibility Redesign</h3>
+                    <p>The Joint Office of Energy and Transportation hosted the webinar "Designing for Accessible EV Charging Stations," and the recording is publicly available. The webinar included a presentation by U.S. Access Board Transportation Systems Engineer Juliet Shoultz who discussed accessibility considerations for electric vehicle charging infrastructure.</p>
+                    <div class="news-meta">April 12, 2024 | Transportation</div>
+                </div>
+            </article>
+        </div>
+
+        <div class="page-divider"></div>
+
+        <div class="news-grid">
+            <article class="news-cell">
+                <img src="image11.png" alt="Aerial view of a roundabout" />
+                <div class="news-cell-content">
+                    <h3>Final Rule on Pedestrian Facilities Released</h3>
+                    <p>In 2011, the U.S. Access Board published proposed accessibility guidelines for pedestrian facilities in the public right-of-way and revised them in 2013 to include shared use paths. After reviewing hundreds of public comments, the Board issued the final rule on accessibility guidelines for pedestrian facilities in the public right-of-way on August 8, 2023.</p>
+                    <div class="news-meta">August 8, 2023 | Infrastructure</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image12.png" alt="Line drawings of a swab inserted into a nostril and a fluid vial held between fingertips with blue arrows" />
+                <div class="news-cell-content">
+                    <h3>Best Practices Guide for Home COVID Tests Released</h3>
+                    <p>Available now and hosted by the U.S. Access Board, the Best Practices for the Design of Accessible COVID-19 Home Tests document aims to ensure that more people can access and use COVID-19 home tests, including those who are blind or have low vision, limited dexterity or fine motor skills, and the aging population.</p>
+                    <div class="news-meta">March 30, 2024 | Health</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image13.png" alt="Map of Earth with countries are outlined and filled with nodes and connectors" />
+                <div class="news-cell-content">
+                    <h3>Global Awareness Day Celebrates Digital Inclusion</h3>
+                    <p>Today, the U.S. Access Board celebrates the 12th annual Global Accessibility Awareness Day (GAAD), a day dedicated to conversations and learning about digital access and inclusion for people with disabilities. The Board is a leading source of information on accessible design, including access to information and communication technology (ICT).</p>
+                    <div class="news-meta">May 16, 2024 | Technology</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image14.jpg" alt="Painting of George Washington crossing the Delaware River" />
+                <div class="news-cell-content">
+                    <h3>Art Museum Explores Historical Composition Techniques</h3>
+                    <p>In this painting, the artist Emanuel Leutze used light, color, form, perspective, proportion, and motion to create the composition.</p>
+                    <div class="news-meta">March 18, 2024 | Arts & Culture</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image15.jpg" alt="Dog with a bell attached to its collar" />
+                <div class="news-cell-content">
+                    <h3>Guide Dog Training Program Highlights Safety Features</h3>
+                    <p>Off-duty guide dogs often wear a bell. Its ring helps the blind owner keep track of the dog's location.</p>
+                    <div class="news-meta">April 1, 2024 | Lifestyle</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image16.jpg" alt="Male peacock head" />
+                <div class="news-cell-content">
+                    <h3>Wildlife Documentary Captures Stunning Bird Plumage</h3>
+                    <p>The male is metallic blue on the crown, the feathers of the head being short and curled. The fan-shaped crest on the head is made of feathers with bare black shafts and tipped with blush-green webbing. A white stripe above the eye and a crescent shaped white patch below the eye are formed by bare white skin. The sides of the head have iridescent greenish blue feathers. The back has scaly bronze-green feathers with black and copper markings.</p>
+                    <div class="news-meta">March 22, 2024 | Nature</div>
+                </div>
+            </article>
+        </div>
+
+        <section class="background-section">
+            <div class="background-section-content">
+                <h2>A Community Tradition</h2>
+                <p>Let sleeping dogs lie is a proverb that means "don't initiate trouble. If something that could be troublesome is quiet, then leave it alone".</p>
+                <p>This wisdom has guided our community for generations, reminding us to appreciate moments of peace and stability in our rapidly changing world.</p>
+            </div>
+        </section>
+
+        <div class="news-grid">
+            <article class="news-cell">
+                <img src="image17.jpg" alt="Skyline of New Orleans with light seeping through the clouds" />
+                <div class="news-cell-content">
+                    <h3>Public Meeting Scheduled in New Orleans</h3>
+                    <p>The U.S. Access Board will hold a public town hall meeting on Wednesday, July 9 from 9:00 - 11:30 a.m. (CT) at the New Orleans Marriott Hotel, 555 Canal Street, New Orleans, LA. Presidentially appointed Access Board members and representatives from other federal member agencies will be present to hear from the local community about the state of accessibility in Louisiana.</p>
+                    <div class="news-meta">June 15, 2024 | Local News</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image18.png" alt="Baltimore skyline" />
+                <div class="news-cell-content">
+                    <h3>Baltimore to Host Federal Town Hall Meeting</h3>
+                    <p>The U.S. Access Board will hold a public town hall meeting on Tuesday, July 25 from 1:30 - 3:30 p.m. (ET) at the national headquarters of the National Federation of the Blind in Baltimore, Maryland. Presidentially appointed Access Board members and representatives from other federal member agencies will be present to hear from the community.</p>
+                    <div class="news-meta">June 20, 2024 | Local News</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image19.jpg" alt="A breakdown of the GameCube controller, shown (clockwise from the top left) from the front, right, left and back" />
+                <div class="news-cell-content">
+                    <h3>Gaming Controller Design Evolution Examined</h3>
+                    <p>Nintendo learned from its experiences—both positive and negative—with the Nintendo 64's three-handled controller design and chose a two-handled, "handlebar" design for the GameCube. The controller features a total of eight buttons, two analog sticks, a d-pad, and a rumble motor.</p>
+                    <div class="news-meta">March 10, 2024 | Technology</div>
+                </div>
+            </article>
+        </div>
+
+        <section class="greenhouse-section">
+            <div class="greenhouse-content">
+                <h2>Botanical Gardens Feature</h2>
+                <p>Don't miss the impressive Tropical House -- a huge greenhouse that displays examples of exotic plant-life from every tropical environment on the planet.</p>
+            </div>
+        </section>
+
+        <h2 class="section-title">Featured Stories & Resources</h2>
+
+        <article class="full-article">
+            <h2>National Disability Employment Awareness Month Kicks Off</h2>
+            <img src="image30.png" alt="The poster is rectangular in shape with a black colored chalkboard background overlaid with mathematical equations. In the center of the poster, on a diagonal, is a black rectangle bordered by small teal, yellow and red rectangles. It features the 2022 NDEAM theme, 'Disability: Part of the Equity Equation,' along with an equation composed of several graphics: a circular photo of a woman in a wheelchair working at a computer with colleagues, followed by a plus sign, followed by a square image of a woman who uses crutches viewing a document with a colleague, followed by an equal sign, followed by a light bulb icon. Across the top of the rectangle in small, white letters are the words National Disability Employment Awareness Month. Along the bottom in small white letters is the hashtag 'NDEAM' followed by ODEP's website address, dol.gov/ODEP. In the lower right corner in white lettering is the DOL seal followed by the words 'Office of Disability Employment Policy United States Department of Labor'" />
+            <p>October is National Disability Employment Awareness Month (NDEAM), which celebrates the contributions of America's workers with disabilities and showcases supportive, inclusive employment policies and practices. The U.S. Department of Labor themed this year's NDEAM observance as "Disability: Part of the Equity Equation" to recognize the important role people with disabilities play in a diverse and inclusive workforce. U.S. Access Board staff will be presenting on accessibility and employment best practices.</p>
+            <div class="news-meta">October 1, 2024 | Employment</div>
+        </article>
+
+        <div class="news-grid">
+            <article class="news-cell">
+                <img src="image26.png" alt="M-Enabling Summit logo" />
+                <div class="news-cell-content">
+                    <h3>AI Reshapes Section 508 Program Management at Summit</h3>
+                    <p>Join G3ict and the General Services Administration (GSA) at the M-Enabling Summit for a complimentary open session tailored for U.S. Federal Employees interested in how Artificial Intelligence (AI) is reshaping Section 508 program management. Register now for this exciting session; confirmation will be sent to attendees closer to the event.</p>
+                    <div class="news-meta">Upcoming | Professional Development</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image27.png" alt="RADx logo is two interlocking arrows with four dots surrounding them on all sides to represent a group of people" />
+                <div class="news-cell-content">
+                    <h3>COVID-19 Home Test Accessibility Best Practices Released</h3>
+                    <p>The National Institute of Biomedical Imaging and Bioengineering's Rapid Acceleration of Diagnostics (RADx®) Tech program has released Best Practices for the Design of Accessible COVID-19 Home Tests, a document with recommendations for developers and manufacturers of diagnostic tech to make at-home COVID-19 test kits accessible to people with disabilities. The document covers topics on accessible packaging and instructions of test kits.</p>
+                    <div class="news-meta">March 30, 2024 | Health</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image34.jpg" alt="Portrait of Sachin Pavithran with text that reads m-enabling summit 2021 keynote address dr. Sachin dev pavithran executive director of the u.s. access board october 4 from 2:00 to 2:30pm m-enabling summit Oct 4-6 washington dc" />
+                <div class="news-cell-content">
+                    <h3>U.S. Access Board Executive Director Delivers Keynote on Digital Inclusion</h3>
+                    <p>U.S. Access Board Executive Director Sachin Pavithran delivered a keynote on perspectives on digital inclusion as related to President Biden's Executive Order on Diversity, Equity, Inclusion, and Accessibility (DEIA) in the Federal Workforce at the M-Enabling Summit 2021.</p>
+                    <div class="news-meta">October 4, 2021 | Conference</div>
+                </div>
+            </article>
+        </div>
+
+
+        <div class="news-grid">
+            <article class="news-cell">
+                <img src="image31.png" alt="#ZeroCall26: accessibility, ICT, and crisis response. Nominate now! Zeroproject.org/zerocall26. Zero Project logo with text: for a world with zero barriers." />
+                <div class="news-cell-content">
+                    <h3>Zero Project Awards 2026 Call for Nominations Opens</h3>
+                    <p>The U.S. Access Board will be hosting a joint webinar with the Zero Project on Tuesday, June 3, 2025, from 1:00 – 2:00 PM (ET), to provide an overview of the Zero Project Awards 2026. Focusing on innovations in Accessibility, ICT, and Crisis Response, the Zero Project Call for Nominations 2026 opened today. The information webinar will be hosted over Zoom for Government and is open to all members of the public; sign language interpreting and real time captioning will be provided.</p>
+                    <div class="news-meta">June 3, 2025 | Webinar</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image32.jpg" alt="Image of map of United States with about 100 people populated within it and text that reads america's recovery: powered by inclusion" />
+                <div class="news-cell-content">
+                    <h3>USDA Hosts Virtual Sessions on Disability Initiatives</h3>
+                    <p>During the month of October, the U.S. Department of Agriculture (USDA) Technology & Accessible Resources Give Employment Today (TARGET) Center is hosting a series of virtual sessions on understanding disability-related initiatives, current trends, and new technology.</p>
+                    <div class="news-meta">October 2024 | Employment</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image33.jpg" alt="Keyboard with Section 508 key highlighted in blue" />
+                <div class="news-cell-content">
+                    <h3>Federal Procurement Regulations Incorporate Section 508 Standards</h3>
+                    <p>On August 11, 2021, the Federal Acquisition Regulatory (FAR) Council issued a final rule updating the federal government's procurement regulations to officially incorporate the U.S. Access Board's revised Section 508 Standards. The FAR Council supplemented provisions in the Federal Acquisition Regulation (FAR) supporting the requirements for accessible information and communication technology.</p>
+                    <div class="news-meta">August 11, 2021 | Policy</div>
+                </div>
+            </article>
+        </div>
+
+        <h2 class="section-title">Some Interesting Studies</h2>
+
+        <div class="horizontal-list">
+            <article class="news-cell">
+                <img src="image35.png" alt="Bar chart showing monthly and total visitors for the first quarter 2014 for sites 1 to 3" />
+                <div class="news-cell-content">
+                    <h3>Website Traffic Analysis: Q1 2014 Visitor Data</h3>
+                    <p>The chart shows the website hits for the first quarter of 2014. Site 1 has more visitors than either of the other sites, but the number of visitors is decreasing. Site 2 has a fairly constant number of visitors, while for Site 3 page hits are increasing month on month. Read more at: <a href="https://www.w3.org/WAI/tutorials/images/complex/" target="_blank" rel="noopener noreferrer">Study on website traffic analysis</a> </p>
+                    <div class="news-meta">Q1 2014 | Analytics</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image36.jpg" alt="Box plot illustrating eight different groups: Manual, Powered; Women, Men; then Older and Younger. The Y axis is Seat Height in inches, from 17 to 29. The X axis is Gender by Age Category. Boxes alternate horizontally red and blue, with a thick horizontal line dividing each. The first three boxes are approximately aligned at the same level, the next three a little higher, and the final two boxes a little higher still. A key to the right indicates that for Age Category, red is used for Older and blue for Younger. A vertical line above and below each box, and a few dots above or below some, indicates minimum and maximum values of each group along with statistical outliers. Numerical values follow in Table 2." />
+                <div class="news-cell-content">
+                    <h3>Wheelchair Seat Height Research: Gender & Age Analysis</h3>
+                    <p>Summary statistics on occupied seat height indicate key trends and differences in the underlying data. Notably, occupied seat height varied across wheelchair type, gender and age categories. Median seat heights for older men and women using manual wheelchairs were lower than their counterparts that used powered wheelchairs. Median seat heights for manual wheelchairs used by younger women were lower than seat heights for younger men. Seat heights of powered wheelchairs also had larger variability compared to manual wheelchairs. Read more at: <a href="https://www.access-board.gov/research/human/wheelchair-seat-height/" target="_blank" rel="noopener noreferrer">Analysis of Low Wheelchair Seat Heights and Transfer Surfaces for Medical Diagnostic Equipment</a></p>
+                    <div class="news-meta">Research | Accessibility Design</div>
+                </div>
+            </article>
+
+            <article class="news-cell">
+                <img src="image37.jpg" alt="Graph labeled Percentile values for resampled Occupied Seat Heights (in.). Y axis is percentile, 0 to 100, in increments of 10. The X axis is Seat Height (in.) from 16 to 27. A key in lower right corner reads Group showing Manual uses a dashed line, Powered uses a dotted line, and a solid line is used for Weighted (NHIS-D). Three lines in red trace vertically from 17, 18, 19 on the X axis, up to the solid line, and then horizontally left to the Y axis. The solid cumulative plot line representing the total sample generally tracks the line for manual chair users ranges from below 17 inches to approximately 23.5 inches. A cumulative plot line representing powered chair users indicates higher seat heights ranging from approximately 17.5 inches to approximately 25.8 inches." />
+                <div class="news-cell-content">
+                    <h3>Percentile Analysis: Wheelchair User Seat Height Distribution</h3>
+                    <p>The key outcome from the resampling analysis is that the percentiles for the combined proportional sample are similar to the percentiles for manual wheelchairs alone. The percentiles for the combined weighted sample closely followed the percentiles for manual wheelchair users given the high proportion (91.1%) for the latter in the original 1994-97 NHIS-D proportions. For the combined weighted sample, a seat height of 17 inches corresponded to the 4.5 percentile, 18 inches to the 21st percentile, and 19 inches to the 42nd percentile. Read more at: <a href="https://www.access-board.gov/research/human/wheelchair-seat-height/" target="_blank" rel="noopener noreferrer">Analysis of Low Wheelchair Seat Heights and Transfer Surfaces for Medical Diagnostic Equipment</a></p>
+                    <div class="news-meta">Research | Accessibility Standards</div>
+                </div>
+            </article>
+        </div>
+
+<div class="resource-banner" style="background-image: url('image24.png'); background-size: cover; background-position: center; padding: 60px 20px; margin: 60px 0; border-radius: 8px; position: relative;">
+            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.95); border-radius: 8px;"></div>
+            <div style="position: relative; z-index: 1; max-width: 800px; margin: 0 auto;">
+                <h2 style="font-size: 2rem; margin-bottom: 20px; color: #1a1a1a;">Helpful Guides and Resources</h2>
+                <img src="image24.png" alt="" style="width: 100%; max-width: 700px; margin: 20px auto; display: block; border-radius: 8px;">
+                <p style="font-size: 1.05rem; line-height: 1.8; color: #555; margin-bottom: 20px;">Browse our range of guides and help topics to find out how to get your driver licence, buy or sell a car, prepare for a natural disaster, find lost money, replace your ID or change your contact details with government services. Our comprehensive resources are designed to be accessible to all users, including those with disabilities.</p>
+            </div>
+        </div>
